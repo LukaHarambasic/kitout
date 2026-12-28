@@ -10,8 +10,8 @@ The agent sees a catalogue of modules, takes what fits, builds each check for th
 The results are ordinary committed files, so colleagues and cloud agents get them without installing anything.
 In a terminal, `npx kitout` shows a menu instead.
 
-**Status:** release 1 is not on npm yet. No agent eval has run either, so every rule is marked as an opinion
-until numbers support it.
+**Status:** release 1 is not on npm yet. Two modules had a first quick eval, without
+a clear gain. Every rule counts as an opinion until numbers support it.
 
 ## Modules
 

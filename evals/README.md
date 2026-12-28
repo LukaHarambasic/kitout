@@ -52,5 +52,5 @@ A case is an object in `cases/<module>.mjs`:
 
 ## Results
 
-Commit results to `results/`, whatever they say. Each file holds the agent, model, date and kit release. There
-are none yet.
+Commit results to `results/`, whatever they say. Each file holds the agent, model, date and kit release. So far there
+are two quick runs, which are too small for a verdict.
