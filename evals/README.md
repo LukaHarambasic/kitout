@@ -48,7 +48,11 @@ A case is an object in `cases/<module>.mjs`:
 - `grade`: returns what is wrong; an empty list passes. Test the result, not one way of getting there
 - `judge`, optional: one sentence about what a second model should compare when code can't judge
 
-`npm run proofs` checks both answers. Cases in `held-out/` stay out of sight of whoever writes the rules.
+Order the file so that the first three cases, which a quick eval uses, are the ones worth measuring. Easy cases
+that every agent passes stay further down, as a guard against regressions.
+
+Before you commit a case, try to fool its grader with a wrong answer that looks right, and with a right answer that
+is built differently. `npm run proofs` checks only the two answers in the case. Cases in `held-out/` stay out of sight of whoever writes the rules.
 
 ## Results
 
