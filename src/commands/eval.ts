@@ -297,9 +297,10 @@ export function installSide(
 	without: string | undefined,
 ): string {
 	if (module.kind === "adapt") {
+		// Worded as background. An order to build them would add work that the task doesn't ask for.
 		const stacks = detectStacks(dir);
 		const checks = module.checks.filter((check) => check.id !== without);
-		return `\n\nBuild against these goals:\n\n${module.intro}\n\n${checks.map((check) => describeCheck(check, stacks)).join("\n\n")}`;
+		return `\n\nFor reference, the standards for checks in this repository:\n\n${module.intro}\n\n${checks.map((check) => describeCheck(check, stacks)).join("\n\n")}`;
 	}
 	const place: Place = { scope: "repository", root: dir, state: join(dir, ".kitout") };
 	for (const [file, text] of module.files) {
