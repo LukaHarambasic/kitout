@@ -1,0 +1,5 @@
+{
+	"kind": "copy",
+	"scope": "repository",
+	"description": "Strings, plurals, dates, numbers and layouts that survive translation."
+}

@@ -1,0 +1,5 @@
+{
+	"kind": "adapt",
+	"scope": "repository",
+	"description": "Secret scanning, workflow audits, pinned actions and dependency advisories."
+}

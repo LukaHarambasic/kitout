@@ -1,0 +1,5 @@
+{
+	"kind": "copy",
+	"scope": "either",
+	"description": "What an agent decides alone, what it reports and what it asks first."
+}

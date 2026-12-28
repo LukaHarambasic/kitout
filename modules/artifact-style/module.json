@@ -1,0 +1,5 @@
+{
+	"kind": "copy",
+	"scope": "global",
+	"description": "How documents, pages, slides and charts made by an agent look."
+}

@@ -1,0 +1,5 @@
+{
+	"kind": "copy",
+	"scope": "global",
+	"description": "Messages, documents and summaries that don't sound like AI."
+}

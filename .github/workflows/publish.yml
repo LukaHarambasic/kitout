@@ -1,0 +1,42 @@
+# Runs when a person publishes a GitHub release. npm trusts this workflow through OIDC, so there is no token
+# to steal, and provenance shows which commit a package was built from.
+name: publish
+
+on:
+  release:
+    types: [published]
+
+permissions: {}
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write # npm trusted publishing and provenance
+    steps:
+      - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd # v5.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+      - name: Publish only what is on main and matches the release
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          git merge-base --is-ancestor HEAD origin/main
+          test "$TAG.0.0" = "$(node -p 'require("./package.json").version')"
+          test "$TAG.0.0" = "$(node -p 'require("./evals/package.json").version')"
+      - run: npm ci --ignore-scripts
+      - run: npm run check
+        env:
+          BASE_REF: HEAD
+      # The cases go first, because the CLI looks for the same version of them.
+      - run: npm publish --workspace evals --provenance --access public
+      - run: npm publish --provenance --access public

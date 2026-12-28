@@ -1,0 +1,20 @@
+{
+	"$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+	"vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
+	"files": { "includes": ["**", "!evals/results", "!**/*.md"] },
+	"formatter": { "lineWidth": 110 },
+	"linter": {
+		"rules": {
+			"preset": "recommended",
+			// Contradicts TypeScript's noPropertyAccessFromIndexSignature.
+			"complexity": { "useLiteralKeys": "off" }
+		}
+	},
+	"overrides": [
+		{
+			// Test cases hold source code as strings, placeholders included.
+			"includes": ["evals/**"],
+			"linter": { "rules": { "suspicious": { "noTemplateCurlyInString": "off" } } }
+		}
+	]
+}

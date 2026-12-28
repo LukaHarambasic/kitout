@@ -1,0 +1,5 @@
+{
+	"kind": "adapt",
+	"scope": "repository",
+	"description": "Types, linting, architecture, dead code, duplication and ratchets that fail the build."
+}
