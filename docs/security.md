@@ -33,7 +33,8 @@ Drafts aren't reviewed, to save usage. Marking a pull request as ready starts th
 These settings live on GitHub, so a person with admin rights has to make them. Until then, the gate blocks
 nothing.
 
-1. Create the environment `security-gate`. Limit it to the branch `main` and add the secret `ANTHROPIC_API_KEY`,
+1. Create the environment `security-gate`, or open it if it exists: the first run creates it without any
+   protection. Limit it to the branch `main` before you add anything, then add the secret `ANTHROPIC_API_KEY`,
    from a workspace with a spending limit.
 2. Add the repository variable `SECURITY_GATE_MODEL` with the ID of the model that reviews. Choose a strong one.
 3. Merge the pull request that introduces the gate. It can't review itself, and the first run on `main` fails
