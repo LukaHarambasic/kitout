@@ -16,6 +16,7 @@ every repository that updates, so changes are small, explained and tested.
 - `src/`: the CLI. One file per command in `src/commands/`.
 - `evals/`: test cases, published as `kitout-evals`.
 - `security/`: the gate for everything that enters `main`.
+- `IDEA.md`: things to add later. Add new ideas there; don't build them without being asked.
 
 ## Rules
 
