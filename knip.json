@@ -1,0 +1,11 @@
+{
+	"$schema": "https://unpkg.com/knip@6/schema.json",
+	"treatConfigHintsAsErrors": true,
+	"workspaces": {
+		".": {
+			"entry": ["scripts/*.ts", "test/*.test.ts"],
+			"project": ["src/**", "scripts/**", "security/**", "test/**"]
+		},
+		"evals": { "entry": ["cases/*.mjs", "held-out/*.mjs", "grade.mjs"] }
+	}
+}

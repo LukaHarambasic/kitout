@@ -1,0 +1,6 @@
+{
+	"kind": "run",
+	"scope": "global",
+	"description": "Tries settings for faster builds and git, and keeps those that prove themselves.",
+	"command": "tune"
+}

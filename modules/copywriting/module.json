@@ -1,0 +1,5 @@
+{
+	"kind": "copy",
+	"scope": "repository",
+	"description": "Interface text: buttons, errors, empty states and words to avoid."
+}

@@ -1,0 +1,6 @@
+{
+	"kind": "run",
+	"scope": "global",
+	"description": "Finds old worktrees, merged branches, build output and caches. Reports first.",
+	"command": "clean"
+}

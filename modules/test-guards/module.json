@@ -1,0 +1,5 @@
+{
+	"kind": "adapt",
+	"scope": "repository",
+	"description": "No empty tests, no network, mutation tests and canaries for the checks themselves."
+}

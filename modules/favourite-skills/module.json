@@ -1,0 +1,19 @@
+{
+	"kind": "link",
+	"scope": "either",
+	"description": "Third-party skills worth having everywhere, installed with npx skills.",
+	"links": [
+		{
+			"id": "web-design-guidelines",
+			"source": "vercel-labs/agent-skills",
+			"skill": "web-design-guidelines",
+			"why": "Reviews web interfaces against a maintained list of interface guidelines."
+		},
+		{
+			"id": "webapp-testing",
+			"source": "anthropics/skills",
+			"skill": "webapp-testing",
+			"why": "Lets an agent open a local web app in a browser and check its own work."
+		}
+	]
+}

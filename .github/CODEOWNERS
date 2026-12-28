@@ -1,0 +1,5 @@
+# Changes to the gate, the pipeline and the package need the owner, whatever the gate says.
+/security/ @LukaHarambasic
+/.github/ @LukaHarambasic
+/package.json @LukaHarambasic
+/package-lock.json @LukaHarambasic

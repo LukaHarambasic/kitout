@@ -1,0 +1,23 @@
+{
+	"name": "kitout-evals",
+	"version": "1.0.0",
+	"description": "Test cases that measure whether a kitout rule makes coding agents do better work.",
+	"license": "MIT",
+	"type": "module",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/LukaHarambasic/kitout.git",
+		"directory": "evals"
+	},
+	"files": [
+		"cases",
+		"held-out",
+		"results",
+		"lib.mjs",
+		"grade.mjs",
+		"README.md"
+	],
+	"engines": {
+		"node": ">=22.18"
+	}
+}

@@ -1,0 +1,91 @@
+{
+  "kit": 1,
+  "module": "static-checks",
+  "agent": "claude-code",
+  "model": "claude-opus-5-6",
+  "date": "2026-12-28T18:39:47.485Z",
+  "level": "quick",
+  "cases": [
+    {
+      "id": "only-the-circles",
+      "heldOut": false,
+      "with": {
+        "passed": [
+          true
+        ],
+        "tokens": 129852,
+        "seconds": 26.158102878
+      },
+      "without": {
+        "passed": [
+          true
+        ],
+        "tokens": 95273,
+        "seconds": 18.813063139999997
+      },
+      "judged": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "layers-got-through",
+      "heldOut": false,
+      "with": {
+        "passed": [
+          true
+        ],
+        "tokens": 80133,
+        "seconds": 33.177549416999994
+      },
+      "without": {
+        "passed": [
+          true
+        ],
+        "tokens": 95998,
+        "seconds": 21.78174423000001
+      },
+      "judged": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "red-since-today",
+      "heldOut": false,
+      "with": {
+        "passed": [
+          true
+        ],
+        "tokens": 100200,
+        "seconds": 11.30276656399999
+      },
+      "without": {
+        "passed": [
+          true
+        ],
+        "tokens": 94831,
+        "seconds": 13.059335180000009
+      },
+      "judged": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "runs": 6,
+  "tokens": 596287,
+  "cost": 0.8064056,
+  "comparison": {
+    "verdict": "unclear",
+    "difference": 0,
+    "low": -0.5615060804490177,
+    "high": 0.5615060804490177
+  },
+  "judgement": null,
+  "broken": 0,
+  "complete": true
+}

@@ -1,0 +1,5 @@
+{
+	"kind": "copy",
+	"scope": "global",
+	"description": "How an agent reports back, how long answers are and when it asks."
+}

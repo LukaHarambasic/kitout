@@ -1,0 +1,5 @@
+{
+	"kind": "adapt",
+	"scope": "repository",
+	"description": "One quality command, a gate before pull requests, fast feedback on edits and lessons."
+}

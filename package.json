@@ -1,0 +1,57 @@
+{
+	"name": "kitout",
+	"version": "1.0.0",
+	"description": "Repository standards your coding agent installs, adapts to the stack and explains.",
+	"license": "MIT",
+	"type": "module",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/LukaHarambasic/kitout.git"
+	},
+	"keywords": [
+		"agents",
+		"skills",
+		"standards",
+		"static-analysis",
+		"cli"
+	],
+	"bin": {
+		"kitout": "dist/cli.js"
+	},
+	"files": [
+		"dist",
+		"modules",
+		"decisions",
+		"CHANGELOG.md"
+	],
+	"engines": {
+		"node": ">=22.18"
+	},
+	"workspaces": [
+		"evals"
+	],
+	"scripts": {
+		"build": "node scripts/clean-dist.ts && tsc -p tsconfig.build.json",
+		"kitout": "node src/cli.ts",
+		"typecheck": "tsc -p tsconfig.json",
+		"lint": "biome check --error-on-warnings .",
+		"dead-code": "knip",
+		"decisions": "node scripts/check-decisions.ts",
+		"catalogue": "node scripts/check-catalogue.ts",
+		"proofs": "node src/cli.ts eval --level proofs",
+		"test": "node --test \"test/*.test.ts\"",
+		"check": "node scripts/check.ts",
+		"release:draft": "node scripts/draft-release.ts",
+		"prepack": "npm run build"
+	},
+	"dependencies": {
+		"@clack/prompts": "1.9.1"
+	},
+	"devDependencies": {
+		"@anthropic-ai/sdk": "1.25.0",
+		"@biomejs/biome": "2.6.12",
+		"@types/node": "22.20.8",
+		"knip": "6.59.0",
+		"typescript": "7.1.2"
+	}
+}

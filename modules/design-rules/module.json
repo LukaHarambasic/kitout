@@ -1,0 +1,5 @@
+{
+	"kind": "copy",
+	"scope": "repository",
+	"description": "Dos and don'ts for interfaces: colour roles, spacing, states and hierarchy."
+}

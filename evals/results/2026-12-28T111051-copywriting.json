@@ -1,0 +1,91 @@
+{
+  "kit": 1,
+  "module": "copywriting",
+  "agent": "claude-code",
+  "model": "claude-opus-5-6",
+  "date": "2026-12-28T11:10:51.016Z",
+  "level": "quick",
+  "cases": [
+    {
+      "id": "delete-dialog",
+      "heldOut": false,
+      "with": {
+        "passed": [
+          true
+        ],
+        "tokens": 71578,
+        "seconds": 8.970187274999999
+      },
+      "without": {
+        "passed": [
+          true
+        ],
+        "tokens": 68583,
+        "seconds": 7.833014338000001
+      },
+      "judged": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "upload-error",
+      "heldOut": false,
+      "with": {
+        "passed": [
+          true
+        ],
+        "tokens": 70897,
+        "seconds": 6.500298499
+      },
+      "without": {
+        "passed": [
+          true
+        ],
+        "tokens": 68846,
+        "seconds": 7.281153728000001
+      },
+      "judged": [
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "id": "one-term",
+      "heldOut": false,
+      "with": {
+        "passed": [
+          false
+        ],
+        "tokens": 71456,
+        "seconds": 8.267789909
+      },
+      "without": {
+        "passed": [
+          true
+        ],
+        "tokens": 91854,
+        "seconds": 10.409065849
+      },
+      "judged": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "runs": 6,
+  "tokens": 466289,
+  "cost": 0.5636532,
+  "comparison": {
+    "verdict": "unclear",
+    "difference": -0.33333333333333337,
+    "low": -0.7923450448735121,
+    "high": 0.2905157708959275
+  },
+  "judgement": "unclear",
+  "broken": 0,
+  "complete": true
+}
