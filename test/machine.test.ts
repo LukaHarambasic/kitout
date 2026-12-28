@@ -154,7 +154,8 @@ test(
 	(t) => {
 		const box = sandbox(t);
 		box.git("config", "fetch.parallel", "4");
-		assert.equal(box.json(...attempt, "sleep 0.05", "--confirmed").kept, false);
+		const slower = `if test "$(git config fetch.parallel)" = 0; then sleep 0.2; fi`;
+		assert.equal(box.json(...attempt, slower, "--confirmed").kept, false);
 		assert.equal(setting(box), "4");
 		const breaks = `test "$(git config fetch.parallel)" = 4`;
 		assert.match(box.kitout(...attempt, breaks, "--confirmed").out, /failed, so there is nothing to compare/);
@@ -167,6 +168,14 @@ test(
 		assert.equal(setting(box), "4");
 	},
 );
+
+test("tune isn't fooled by a computer that gets faster while it measures", windows, (t) => {
+	const box = sandbox(t);
+	const count = `n=$(cat n 2>/dev/null || echo 0); echo $((n + 1)) > n; `;
+	const result = box.json(...attempt, `${count}sleep 0.$((8 - n))`, "--confirmed");
+	assert.equal(result.kept, false, JSON.stringify(result));
+	assert.equal(setting(box), "unset");
+});
 
 test("a small or overlapping difference isn't a gain", () => {
 	assert.ok(isClearGain([100, 101, 102], [80, 81, 82]));

@@ -46,7 +46,7 @@ const help = `kitout: repository standards your coding agent installs, adapts an
       --delete <id>,<id>       --confirmed after an explicit yes
       --here                   Scan a cloud machine anyway
   kitout tune                  Report settings that could speed up builds
-      --try <setting> --command <build>   --runs <n>, --confirmed
+      --try <setting> --command <build>   --runs <n> (default 5), --confirmed
       --undo <setting>
   kitout prompt setup|update|clean        Text for an agent or a scheduled task
 
@@ -86,7 +86,7 @@ function parse() {
 				try: { type: "string" },
 				undo: { type: "string" },
 				command: { type: "string" },
-				runs: { type: "string", default: "3" },
+				runs: { type: "string", default: "5" },
 			},
 		});
 	} catch (error) {
@@ -168,7 +168,7 @@ async function main(): Promise<Output | undefined> {
 		case "tune":
 			return tune(place.root, {
 				...given({ attempt: values.try, undo: values.undo, command: values.command }),
-				runs: whole("runs", values.runs) ?? 3,
+				runs: whole("runs", values.runs) ?? 5,
 				confirmed: values.confirmed,
 			});
 		case "clean": {

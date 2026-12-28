@@ -178,20 +178,15 @@ export function tune(root: string, options: TuneOptions): Output {
 	return attempt(root, setting, options.command, options.runs);
 }
 
-function measure(root: string, command: string, runs: number): number[] {
-	const times: number[] = [];
-	// The first run only warms caches up and isn't counted.
-	for (let index = 0; index <= runs; index += 1) {
-		const start = performance.now();
-		const result = run(command, [], { cwd: root, timeout: 3_600_000, shell: true });
-		if (result.code !== 0) {
-			throw new KitError("build-failed", `"${command}" failed, so there is nothing to compare.`, [
-				result.stderr.trim().split("\n").slice(-5).join("\n"),
-			]);
-		}
-		if (index > 0) times.push(performance.now() - start);
+function time(root: string, command: string): number {
+	const start = performance.now();
+	const result = run(command, [], { cwd: root, timeout: 3_600_000, shell: true });
+	if (result.code !== 0) {
+		throw new KitError("build-failed", `"${command}" failed, so there is nothing to compare.`, [
+			result.stderr.trim().split("\n").slice(-5).join("\n"),
+		]);
 	}
-	return times;
+	return performance.now() - start;
 }
 
 const median = (values: number[]): number => {
@@ -211,7 +206,8 @@ function attempt(root: string, setting: Setting, command: string, runs: number):
 	if (previous === setting.recommended) {
 		throw new KitError("already-set", `${setting.id} already has the value ${previous}.`);
 	}
-	const before = measure(root, command, runs);
+	const before: number[] = [];
+	const after: number[] = [];
 	const entry: Applied = {
 		id: setting.id,
 		root,
@@ -224,8 +220,17 @@ function attempt(root: string, setting: Setting, command: string, runs: number):
 	writeState([...others, entry]);
 	let kept = false;
 	try {
-		setting.write(root, setting.recommended);
-		const after = measure(root, command, runs);
+		// Old and new take turns. Otherwise a computer that gets faster or slower meanwhile fakes a result.
+		for (let round = 0; round <= runs; round += 1) {
+			setting.write(root, previous);
+			const old = time(root, command);
+			setting.write(root, setting.recommended);
+			const fresh = time(root, command);
+			// The first round only warms caches up and isn't counted.
+			if (round === 0) continue;
+			before.push(old);
+			after.push(fresh);
+		}
 		kept = isClearGain(before, after);
 		const facts = {
 			setting: setting.id,
