@@ -181,6 +181,7 @@ function readProbes(place: Place): ProbeFile {
 				"An edit has a file and one of: write, append, find with replace, or delete.",
 				"expect is text only this check prints, such as its rule name. A file name alone matches any complaint.",
 				"A probe can have its own command. Write a planted key or hidden character with JSON escapes (\\u0061).",
+				"Scanners ignore a made-up key in the wrong format. Some providers also put a checksum in it.",
 			],
 		);
 	}
