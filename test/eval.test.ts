@@ -4,6 +4,7 @@ import { cpSync, existsSync, readdirSync, readFileSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
 import { exportHarbor } from "../scripts/export-harbor.ts";
+import { packageRoot } from "../src/catalog.ts";
 import { comparePairs, compareRates } from "../src/stats.ts";
 import { sandbox, writeTo } from "./helpers.ts";
 
@@ -64,6 +65,56 @@ test("an eval compares the module with the bare repository", { skip: process.pla
 function samples(home: string): string {
 	return readdirSync(join(home, ".kitout/evals"))[0] ?? "";
 }
+
+for (const { name, breaks, started } of [
+	{ name: "the first run breaks off", breaks: "true", started: 1 },
+	{ name: "one side has no completed run", breaks: "!installed", started: 6 },
+]) {
+	test(`there is no verdict when ${name}`, { skip: process.platform === "win32" }, (t) => {
+		const box = sandbox(t);
+		const log = join(box.home, "runs.log");
+		writeTo(
+			join(box.home, "agent.mjs"),
+			`import { appendFileSync, existsSync } from "node:fs";
+			appendFileSync(${JSON.stringify(log)}, "x");
+			const installed = existsSync(".agents/skills/copywriting/SKILL.md");
+			if (${breaks}) {
+				console.error("Failed to authenticate");
+				process.exit(1);
+			}
+			console.log("done");`,
+		);
+		const command = `${process.execPath} ${join(box.home, "agent.mjs")}`;
+		const results = join(packageRoot, "evals/results");
+		const before = readdirSync(results);
+		const options = ["--level", "quick", "--yes", "--agent-command", command];
+		const { code, out } = box.kitout("eval", "copywriting", ...options);
+		assert.equal(code, 1);
+		assert.match(out, /No result for copywriting/);
+		assert.match(out, /Failed to authenticate/);
+		assert.doesNotMatch(out, /verdict|unclear/i);
+		assert.equal(readFileSync(log, "utf8").length, started);
+		assert.deepEqual(readdirSync(results), before, "no result file is saved");
+	});
+}
+
+test("broken runs don't lower the expected usage", (t) => {
+	const box = sandbox(t);
+	const usage = () => box.json("eval", "copywriting", "--level", "quick").usage;
+	const record = (runs: number, broken: number, tokens: number) =>
+		writeTo(
+			join(box.home, ".kitout/evals", `${broken}-broken.json`),
+			JSON.stringify({ module: "copywriting", runs, broken, tokens, cost: 0 }),
+		);
+	const before = usage();
+	assert.ok(before.basedOn > 0, "the repository has recorded runs for this module");
+	record(6, 6, 0);
+	assert.deepEqual(usage(), before);
+	record(6, 3, (before.tokens / before.runs) * 3);
+	const after = usage();
+	assert.equal(after.basedOn, before.basedOn + 3);
+	assert.equal(Math.round(after.tokens), Math.round(before.tokens));
+});
 
 test("a case exported for containers grades the same way", {
 	skip: process.platform === "win32",

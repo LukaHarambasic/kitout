@@ -13,7 +13,7 @@ const goals = "modules/static-checks/goals.md";
 const record =
 	(changes: string, extra = "") =>
 	() =>
-		`# 9001: Sharpen a rule\n\nStatus: accepted\nChanges: ${changes}\n${extra}Why: agents misread the old wording.\nEvidence: repeated correction\nConsidered: removing it.\nWhat to do: take the new text.\n`;
+		`# 9999: Sharpen a rule\n\nStatus: accepted\nChanges: ${changes}\n${extra}Why: agents misread the old wording.\nEvidence: repeated correction\nConsidered: removing it.\nWhat to do: take the new text.\n`;
 
 function decideAll(box: Sandbox, skipped: string[] = []): void {
 	const ids = [...readFileSync(join(packageRoot, goals), "utf8").matchAll(/^## (.+?)\r?$/gm)].map(
@@ -52,7 +52,7 @@ test("an untouched copy is replaced", (t) => {
 	box.kitout("add", "copywriting");
 	publish(box, 2, {
 		[source]: (text) => text.replace("nobody needs", "no one needs"),
-		"decisions/9001-words.md": record("copywriting/words-to-avoid, changed"),
+		"decisions/9999-words.md": record("copywriting/words-to-avoid, changed"),
 	});
 	assert.deepEqual(box.json("status").modules[0].changes, [{ id: "words-to-avoid", type: "changed" }]);
 	const shown = box.kitout("diff", "copywriting").out;
@@ -115,7 +115,7 @@ test("a changed goal shows old, new and the local decision; skipped checks and o
 				.replace("a copied block above a small size fails", "any copied block fails")
 				.replace("- macOS: Periphery.", "- macOS: Periphery 3.")
 				.replace("cargo-deny to ban crates", "cargo-deny to refuse crates"),
-		"decisions/9001-dead-code.md": record("static-checks/dead-code, changed", "May break builds: yes\n"),
+		"decisions/9999-dead-code.md": record("static-checks/dead-code, changed", "May break builds: yes\n"),
 	});
 	const status = box.json("status").modules[0];
 	assert.deepEqual(status.changes, [{ id: "dead-code", type: "changed" }]);

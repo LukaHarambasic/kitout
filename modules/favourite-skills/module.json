@@ -14,6 +14,12 @@
 			"source": "anthropics/skills",
 			"skill": "webapp-testing",
 			"why": "Lets an agent open a local web app in a browser and check its own work."
+		},
+		{
+			"id": "better-microcopy",
+			"source": "rileycx/better-microcopy",
+			"skill": "better-microcopy",
+			"why": "Checks what the code behind a control does before it shortens or rewrites interface text."
 		}
 	]
 }

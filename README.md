@@ -22,6 +22,7 @@ gain so far. Every rule counts as an opinion until numbers support it.
 | `test-guards` | adapt | repository | No empty tests, no network, mutation tests, canaries |
 | `agent-guardrails` | adapt | repository | One quality command, a gate before pull requests, lessons |
 | `design-rules` | copy | repository | Colour roles, spacing, states and hierarchy |
+| `design-audit` | copy | repository | Redesigning an existing interface, with checks against drift |
 | `copywriting` | copy | repository | Buttons, errors, empty states, words to avoid |
 | `localization` | copy | repository | Strings, plurals, dates, layouts for longer text |
 | `decision-rights` | copy | either | What an agent decides alone, reports or asks about |

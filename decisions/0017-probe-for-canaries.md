@@ -1,4 +1,4 @@
-# 0015: Point rule canaries to kitout probe
+# 0017: Point rule canaries to kitout probe
 
 Status: accepted
 Changes: test-guards/rule-canaries, notes

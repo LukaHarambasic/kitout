@@ -248,13 +248,16 @@ interface Usage {
 	basedOn: number;
 }
 
+const completed = (result: EvalResult): number => result.runs - result.broken;
+
 function expectedUsage(root: string, module: string, cases: EvalCase[], runs: number): Usage {
 	const earlier = [join(root, "results"), join(kitoutHome(), "evals")]
 		.flatMap((folder) => listFiles(folder).map((file) => join(folder, file)))
 		.filter((file) => file.endsWith(".json"))
 		.map((file) => parseJson<EvalResult>(file, readText(file) ?? ""))
-		.filter((result) => result.module === module && result.runs > 0);
-	const measured = earlier.reduce((sum, result) => sum + result.runs, 0);
+		.filter((result) => result.module === module && completed(result) > 0);
+	// Broken runs use little or nothing, so counting them would make the estimate too low.
+	const measured = earlier.reduce((sum, result) => sum + completed(result), 0);
 	const total = cases.length * runs * 2;
 	const average = (pick: (result: EvalResult) => number | null): number | null => {
 		const values = earlier.map(pick);
@@ -381,6 +384,20 @@ function judge(
 	}
 }
 
+/** Without a completed run on both sides there is nothing to compare: no verdict and no result file. */
+function noResult(
+	module: string,
+	failure: string | null,
+	spent: { runs: number; broken: number; tokens: number; cost: number; costKnown: boolean },
+): KitError {
+	const cost = spent.costKnown ? `, $${spent.cost.toFixed(2)}` : "";
+	return new KitError("no-result", `No result for ${module}, because agent runs broke off.`, [
+		`The agent said: ${failure || "nothing"}`,
+		`${spent.broken} of ${spent.runs} started runs broke off. Used ${spent.tokens} tokens${cost}. No result was saved.`,
+		"Fix the cause, then run the eval again.",
+	]);
+}
+
 async function runAgentEvals(
 	catalog: Catalog,
 	module: KitModule,
@@ -414,6 +431,7 @@ async function runAgentEvals(
 		judged: [0, 0, 0] as [number, number, number],
 	}));
 	let complete = true;
+	let failure: string | null = null;
 	for (let round = 0; round < runs && complete; round += 1) {
 		for (const [index, entry] of cases.entries()) {
 			if (budget !== undefined && spent.cost >= budget) {
@@ -435,6 +453,9 @@ async function runAgentEvals(
 				if (one.answer.failed !== null) {
 					// An outage says nothing about the rule, so it counts for neither side.
 					spent.broken += 1;
+					failure ??= one.answer.failed;
+					// If even the first run breaks off, for example on an expired login, the rest likely would too.
+					if (spent.runs === 1) throw noResult(module.id, failure, spent);
 					continue;
 				}
 				pair[name] = one;
@@ -449,6 +470,9 @@ async function runAgentEvals(
 			}
 		}
 	}
+	const withRule = results.flatMap((result) => result.with.passed);
+	const without = results.flatMap((result) => result.without.passed);
+	if (withRule.length === 0 || without.length === 0) throw noResult(module.id, failure, spent);
 	const wins = results.reduce((sum, result) => sum + result.judged[0], 0);
 	const losses = results.reduce((sum, result) => sum + result.judged[1], 0);
 	return {
@@ -463,10 +487,7 @@ async function runAgentEvals(
 		runs: spent.runs,
 		tokens: spent.tokens,
 		cost: spent.costKnown ? spent.cost : null,
-		comparison: compareRates(
-			results.flatMap((result) => result.with.passed),
-			results.flatMap((result) => result.without.passed),
-		),
+		comparison: compareRates(withRule, without),
 		judgement: cases.some((entry) => entry.judge !== undefined) ? comparePairs(wins, losses) : null,
 		broken: spent.broken,
 		complete,
