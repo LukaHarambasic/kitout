@@ -117,7 +117,12 @@ function goals(place: Place, module: KitModule, stacks: string[]): Output {
 }
 
 function decisionHelp(module: KitModule, path: string): string {
-	return `# Record what you did
+	return `# Find out what is missing first
+
+Plant the mistake from each proof before you build anything: kitout probe does it in throwaway copies and shows
+which ones get through. Build only those checks. What is already caught counts as adopted.
+
+# Record what you did
 
 Write one entry per check to ${path}:
 

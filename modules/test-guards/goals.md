@@ -55,4 +55,4 @@ Skip when: the repository has no checks of its own and only runs standard tools 
 
 Stack notes
 
-- Any: use a temporary git worktree. Run canaries when a check or its configuration changes, and once a week.
+- Any: `npx kitout probe` plants the mistakes listed in `.kitout/probes.json` in throwaway copies and tells a real catch from an unrelated failure. Run canaries when a check or its configuration changes, and once a week.

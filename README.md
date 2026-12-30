@@ -23,6 +23,7 @@ gain so far. Every rule counts as an opinion until numbers support it.
 | `agent-guardrails` | adapt | repository | One quality command, a gate before pull requests, lessons |
 | `landing-work` | adapt | repository | How finished work reaches main, who does it, cleanup afterwards |
 | `design-rules` | copy | repository | Colour roles, spacing, states and hierarchy |
+| `design-audit` | copy | repository | Redesigning an existing interface, with checks against drift |
 | `copywriting` | copy | repository | Buttons, errors, empty states, words to avoid |
 | `localization` | copy | repository | Strings, plurals, dates, layouts for longer text |
 | `decision-rights` | copy | either | What an agent decides alone, reports or asks about |
@@ -45,6 +46,7 @@ gain so far. Every rule counts as an opinion until numbers support it.
 | `kitout list` | Modules, detected stacks and what is installed |
 | `kitout add <module>` | Copies files, or prints the goals to build from. `--global` installs for you |
 | `kitout record <module>` | Updates the lockfile. Refuses if a decision or its reason is missing |
+| `kitout probe` | Plants mistakes in throwaway copies and shows which ones your checks miss |
 | `kitout status` | Newer releases and local changes |
 | `kitout diff <module>` | What changed, why, and what you decided here. `--apply` merges text |
 | `kitout eval [module]` | Test cases with and without the module, after asking |
@@ -57,6 +59,31 @@ gain so far. Every rule counts as an opinion until numbers support it.
 Every command works without prompts and takes `--json`. The CLI has no API key and calls no model. Only
 `kitout eval` with `--level quick` or `full` does, through the agent you already have.
 
+## Finding what your checks miss
+
+A strict setup can still let mistakes through, and nobody notices because everything is green. `kitout probe`
+plants the mistakes listed in `.kitout/probes.json`, each in a throwaway copy, and runs your own command there:
+
+```json
+{
+  "command": "npm run check",
+  "probes": [
+    {
+      "id": "dead-code.unused-function",
+      "mistake": "a function nobody calls",
+      "edits": [{ "file": "src/dates.ts", "append": "\nexport function neverUsed() {}\n" }],
+      "expect": "neverUsed"
+    }
+  ]
+}
+```
+
+A mistake counts as caught only if the output contains `expect`, so an unrelated failure isn't mistaken for a
+working check. During setup, the agent writes this file from the proofs, builds only the checks that are missing
+and runs it again. Later it shows whether a check has quietly stopped working. Your files stay untouched, but
+the commands run for real, so don't use one that deploys or changes a shared service. For a slow suite, give a
+probe its own `command`.
+
 ## What lands in a repository
 
 ```text
@@ -64,6 +91,7 @@ AGENTS.md                      a short marked section that points to the skills
 .agents/skills/copywriting/    copy modules, installed as skills
 .claude/skills/copywriting     a link to the folder above
 .kitout/lock.json              written by the CLI
+.kitout/probes.json            the mistakes your checks have to catch
 .kitout/decisions/<module>.md  what the agent built, changed or skipped, and why
 ```
 
