@@ -1,0 +1,5 @@
+{
+	"kind": "copy",
+	"scope": "repository",
+	"description": "Audits an existing interface and redesigns it: consistency, tokens, usability, deletion and checks against drift."
+}
