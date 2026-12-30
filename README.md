@@ -21,6 +21,7 @@ gain so far. Every rule counts as an opinion until numbers support it.
 | `ci-security` | adapt | repository | Secret scanning, workflow audits, pinned actions, advisories |
 | `test-guards` | adapt | repository | No empty tests, no network, mutation tests, canaries |
 | `agent-guardrails` | adapt | repository | One quality command, a gate before pull requests, lessons |
+| `landing-work` | adapt | repository | How finished work reaches main, who does it, cleanup afterwards |
 | `design-rules` | copy | repository | Colour roles, spacing, states and hierarchy |
 | `design-audit` | copy | repository | Redesigning an existing interface, with checks against drift |
 | `copywriting` | copy | repository | Buttons, errors, empty states, words to avoid |

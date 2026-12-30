@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { existsSync, lstatSync, readFileSync, realpathSync } from "node:fs";
+import { existsSync, lstatSync, readdirSync, readFileSync, realpathSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
 import { packageRoot, parseChecks } from "../src/catalog.ts";
@@ -23,7 +23,7 @@ test("list names every module and the detected stacks", (t) => {
 	box.write("web/package.json", '{ "dependencies": { "nuxt": "4" } }');
 	const { stacks, modules, release } = box.json("list");
 	assert.deepEqual(stacks, ["Nuxt", "Rust", "TypeScript"]);
-	assert.equal(modules.length, 15);
+	assert.equal(modules.length, readdirSync(join(packageRoot, "modules")).length);
 	assert.equal(release, 1);
 });
 
