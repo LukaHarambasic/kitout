@@ -23,6 +23,10 @@ The verdict is the 95% interval of the difference in pass rates. If it includes 
 and unclear means no. With 25 runs per side, a jump of 35 points usually shows up and a gain of 5 doesn't.
 A result for one model says little about another.
 
+Runs that break off, for example on an expired login, count for neither side. If the first run breaks off, or one
+side has no completed run, there is no result: the eval shows the agent's own message, saves no result file and
+exits with an error.
+
 ## Running in containers
 
 Without a container, the agent runs commands in temporary folders on your computer. For cases from outside, or
