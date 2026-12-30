@@ -8,6 +8,7 @@ import { type EvalOptions, evaluate, type Level } from "./commands/eval.ts";
 import { exportModule } from "./commands/export.ts";
 import { list } from "./commands/list.ts";
 import { cleanMenu, menu } from "./commands/menu.ts";
+import { probe } from "./commands/probe.ts";
 import { prompt } from "./commands/prompt.ts";
 import { record } from "./commands/record.ts";
 import { status } from "./commands/status.ts";
@@ -26,6 +27,8 @@ const help = `kitout: repository standards your coding agent installs, adapts an
       --into-repository        Put a global module into this repository, for cloud agents
   kitout record <module>...    Update the lockfile; refuses if a decision is missing
       --reviewed <release>     The release you compared with in kitout diff
+  kitout probe [id]...         Plants mistakes in throwaway copies and shows which ones your checks miss
+      --jobs <n>               Copies at once (default: half the processor cores)
   kitout status                Newer releases and local changes
   kitout diff <module>         What changed, why, and what you decided here
       --to <release>           Compare with this release instead of the newest
@@ -87,6 +90,7 @@ function parse() {
 				undo: { type: "string" },
 				command: { type: "string" },
 				runs: { type: "string", default: "5" },
+				jobs: { type: "string" },
 			},
 		});
 	} catch (error) {
@@ -150,6 +154,8 @@ async function main(): Promise<Output | undefined> {
 			return add(catalog, place, rest, { intoRepository: values["into-repository"] });
 		case "record":
 			return record(catalog, place, rest, whole("reviewed", values.reviewed));
+		case "probe":
+			return probe(place, { ids: rest, ...given({ jobs: whole("jobs", values.jobs) }) });
 		case "status":
 			return status(catalog, place);
 		case "diff":
