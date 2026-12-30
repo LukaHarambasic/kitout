@@ -23,7 +23,7 @@ test("list names every module and the detected stacks", (t) => {
 	box.write("web/package.json", '{ "dependencies": { "nuxt": "4" } }');
 	const { stacks, modules, release } = box.json("list");
 	assert.deepEqual(stacks, ["Nuxt", "Rust", "TypeScript"]);
-	assert.equal(modules.length, 14);
+	assert.equal(modules.length, 15);
 	assert.equal(release, 1);
 });
 
